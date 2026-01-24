@@ -24,7 +24,7 @@ def runGoalHorn(teamName):
 
 def getGame(teamName):
     gameClient = NHLClient()
-    games = gameClient.schedule.daily_schedule(date = "2026-01-22")
+    games = gameClient.schedule.daily_schedule(date = datetime.today().strftime('%Y-%m-%d'))
     for game in games.get('games', []):
         if game['awayTeam']['abbrev'] == teamName:
             return game, "awayTeam"
